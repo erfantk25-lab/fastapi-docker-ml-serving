@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/erfantk25-lab/fastapi-docker-ml-serving/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/erfantk25-lab/fastapi-docker-ml-serving/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="GitHub Actions CI status" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white" alt="Python 3.11 to 3.13" />
   <img src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
@@ -35,11 +36,11 @@ An educational MLOps project for predicting [customer churn for Saldes Mobil AB]
 
 | Stage | What is demonstrated |
 |---|---|
-| **Validate** | Pandera schema checks and statistical drift gates |
-| **Train & evaluate** | Reproducible training, multi-seed analysis and model quality gates |
-| **Track & protect** | MLflow experiments, model lineage and SHA-256 integrity checks |
-| **Serve & package** | FastAPI predictions, Docker images and live-container smoke tests |
-| **Deploy** | GitHub Actions CI/CD and Kubernetes rollout controls |
+| [**Validate**](#-data-validation) | Pandera schema checks and statistical drift gates |
+| [**Train & evaluate**](#-model-performance) | Reproducible training, multi-seed analysis and model quality gates |
+| [**Track & protect**](#-model-versioning--lineage) | MLflow experiments, model lineage and SHA-256 integrity checks |
+| [**Serve & package**](#fastapi) | FastAPI predictions, Docker images and live-container smoke tests |
+| [**Deploy**](#-kubernetes-deployment--cd--individual-mini-project) | GitHub Actions CI/CD and Kubernetes rollout controls |
 
 <details>
 <summary><strong>On this page</strong></summary>
@@ -59,6 +60,28 @@ An educational MLOps project for predicting [customer churn for Saldes Mobil AB]
 </div>
 
 **Pipeline flow:** data validation → model training and quality gates → versioned artifacts → Docker packaging → GHCR publishing → Kubernetes deployment. FastAPI verifies the model checksum before loading the model for inference.
+
+## Product preview
+
+These captures show the browser interface before and after a real API prediction. The GIF connects the two states; the demo runs locally with the trained model.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Live demo — input</strong><br />
+      <img src="docs/demo_input.png" width="100%" alt="Real browser screenshot of the customer churn demo before prediction" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Live demo — prediction</strong><br />
+      <img src="docs/demo_prediction.png" width="100%" alt="Real browser screenshot showing the prediction returned by the running FastAPI model" />
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Prediction flow</strong><br />
+  <img src="docs/demo_prediction.gif" width="82%" alt="Short GIF transitioning from customer input to the real prediction result" />
+</p>
 
 ## 🚀 Quick Start
 
@@ -117,9 +140,10 @@ After training the model and starting the API, open [http://127.0.0.1:8000/demo]
 
 The prefilled values are illustrative. Use fictional data only; this is an educational model demonstration, not a production decision tool.
 
-### Real demo captures
+<details>
+<summary><strong>Regenerate the demo screenshots and GIF</strong></summary>
 
-Capture the browser before and after a real API prediction. Install the optional tools once:
+Install the optional tools, start the trained API, and capture the browser states:
 
 ```bash
 uv pip install playwright pillow
@@ -132,23 +156,9 @@ uv run python scripts/capture_demo.py
 
 The script saves `docs/demo_input.png`, `docs/demo_prediction.png` and `docs/demo_prediction.gif`. It refuses to save a result if the live API/model is unhealthy or the prediction fails. CI also captures these files against the container started for its real API smoke test and commits updated captures to `main`.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Live demo — input</strong><br />
-      <img src="docs/demo_input.png" width="100%" alt="Real browser screenshot of the customer churn demo before prediction" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Live demo — prediction</strong><br />
-      <img src="docs/demo_prediction.png" width="100%" alt="Real browser screenshot showing the prediction returned by the running FastAPI model" />
-    </td>
-  </tr>
-</table>
+</details>
 
-<p align="center">
-  <strong>Prediction flow</strong><br />
-  <img src="docs/demo_prediction.gif" width="88%" alt="Short GIF transitioning from customer input to the real prediction result" />
-</p>
+
 
 ### API tests
 
@@ -338,6 +348,9 @@ uv run python -m pytest tests/test_data.py
 
 The repository is organised around the training package, validation, deployment and reproducible checks. Model outputs are generated locally or by CI and are not source files.
 
+<details>
+<summary><strong>Browse the full project tree</strong></summary>
+
 ```text
 fastapi-docker-ml-serving/
 ├── .github/
@@ -384,6 +397,8 @@ fastapi-docker-ml-serving/
 └── uv.lock
 ```
 
+</details>
+
 Generated files such as `outputs/model.joblib`, `outputs/metrics.json` and `outputs/call_list.csv` are created by the pipeline. They are intentionally not presented as checked-in source files.
 
 ## 🎯 Engineering Scope & Project Status
@@ -401,13 +416,17 @@ This repository is an educational MLOps case study based on a collaborative cour
 - [x] Docker build, live-container smoke test and GHCR publishing
 - [x] Kubernetes manifests, rollout checks and deployment documentation
 
-**Further improvements**
+<details>
+<summary><strong>Potential next improvements</strong></summary>
+
 - [ ] Compare Logistic Regression with at least one tree-based baseline using the same split strategy
 - [ ] Add calibration and threshold-selection analysis tied to the operational cost of false positives/negatives
 - [ ] Use a persistent shared MLflow tracking backend for cross-run history
 - [ ] Add a deployment runbook with a verified rollback example for a fresh environment
 
 These are improvement opportunities, not claims that the current pipeline is broken. Model quality numbers are dataset- and split-specific and should be re-evaluated when the data or feature pipeline changes.
+
+</details>
 
 ## 👥 Collaborators & Attribution
 
