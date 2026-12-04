@@ -1,176 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
-<title id="title">Customer Churn MLOps system map</title>
-<desc id="desc">A system-map architecture with data sources entering validation, parallel code checks, model training and evaluation, an approved model artifact, and branched release and operations paths for Docker, GHCR, Kubernetes, FastAPI, MLflow and call-list scoring.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="780" viewBox="0 0 1500 780" role="img" aria-labelledby="title desc">
+<title id="title">Customer Churn MLOps — architecture</title>
+<desc id="desc">A companion architecture graphic using the same light editorial design, navy typography, cyan-blue gradients, subtle microgrid, framed cards and narrow brand rail as the project banner. Four stages describe data validation, model training and evaluation, FastAPI packaging, and controlled deployment, with optional MLflow tracking and customer scoring outputs.</desc>
 <defs>
-  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FCFEFF"/><stop offset=".58" stop-color="#F5F8FC"/><stop offset="1" stop-color="#EAF3F8"/></linearGradient>
-  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20A5C8"/><stop offset="1" stop-color="#567FB5"/></linearGradient>
-  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#193D58"/><stop offset="1" stop-color="#244E6C"/></linearGradient>
-  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#2493BF" stroke-opacity=".04"/></pattern>
-  <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#315D7A" flood-opacity=".10"/></filter>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5L0 10" fill="none" stroke="#347FAF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  <marker id="arrowSoft" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9" fill="none" stroke="#81A9BE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFEFF"/><stop offset=".56" stop-color="#F6F8FC"/><stop offset="1" stop-color="#EDF5FA"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2493BF"/><stop offset=".58" stop-color="#347FAF"/><stop offset="1" stop-color="#587FB8"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF4F9"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2493BF" stroke-opacity=".045"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#315D7A" flood-opacity=".10"/></filter>
   <style>
     text{font-family:Inter,Segoe UI,Arial,sans-serif}
-    .kicker{font-size:11px;font-weight:800;letter-spacing:2.4px;fill:#176782}
-    .h1{font-size:34px;font-weight:780;letter-spacing:-.8px;fill:#172A42}
-    .intro{font-size:15px;fill:#587184}
-    .zone{font-size:11px;font-weight:800;letter-spacing:2px;fill:#47758C}
-    .title{font-size:17px;font-weight:760;fill:#172A42}
-    .copy{font-size:12.5px;fill:#49677D}
-    .micro{font-size:10.5px;font-weight:700;letter-spacing:1px;fill:#6D879B}
-    .step{font-size:10px;font-weight:850;letter-spacing:1.35px;fill:#167C9D}
-    .source{fill:#FFFFFF;stroke:#D6E4ED;stroke-width:1.4}
-    .gate{fill:#F0F8FB;stroke:#90C8D9;stroke-width:1.5}
-    .engine{fill:#FFFFFF;stroke:#B9D2E0;stroke-width:1.5}
-    .artifact{fill:#F1F8FB;stroke:#65AFC7;stroke-width:1.7}
-    .runtime{fill:#FFFFFF;stroke:#C9DCE7;stroke-width:1.4}
-    .line{fill:none;stroke:url(#cyan);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
-    .soft{fill:none;stroke:#81A9BE;stroke-width:1.8;stroke-dasharray:6 6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowSoft)}
-    .pill{fill:#E5F4F8;stroke:#C8E5ED;stroke-width:1}
-    .pillText{font-size:9.5px;font-weight:800;letter-spacing:1px;fill:#176782}
+    .eyebrow{font-size:11.5px;font-weight:750;letter-spacing:2.5px;fill:#176782}
+    .headline{font-size:45px;font-weight:760;letter-spacing:-1.8px;fill:#172A42}
+    .subhead{font-size:15px;fill:#49677D}
+    .stage{font-size:11px;font-weight:800;letter-spacing:1.35px;fill:#176782}
+    .cardTitle{font-size:18px;font-weight:760;fill:#172A42}
+    .detail{font-size:12px;fill:#587184}
+    .micro{font-size:10px;font-weight:750;letter-spacing:1.25px;fill:#315D7A}
+    .smallLabel{font-size:10px;font-weight:800;letter-spacing:1.6px;fill:#6D879B}
+    .panel{fill:url(#panel);stroke:#D5E6EF;stroke-width:1.25}
+    .arrow{fill:none;stroke:url(#blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
   </style>
 </defs>
 
-<rect width="1600" height="1040" rx="28" fill="url(#paper)"/>
-<rect width="1600" height="1040" rx="28" fill="url(#grid)"/>
-<rect x="22" y="22" width="1556" height="996" rx="25" fill="none" stroke="#DDE6F1" stroke-width="1.4"/>
-<rect x="48" y="48" width="34" height="34" rx="10" fill="url(#cyan)"/>
-<text x="65" y="70" text-anchor="middle" font-size="14" font-weight="850" fill="#FFFFFF">E</text>
-<text x="100" y="60" class="kicker">CUSTOMER CHURN  /  SYSTEM MAP</text>
-<text x="100" y="110" class="h1">From trusted data to a live prediction service</text>
-<text x="100" y="140" class="intro">The workflow is governed by validation and model-quality gates; only approved artifacts can enter release.</text>
+<!-- Same editorial canvas, frame, microgrid and brand rail as the project banner -->
+<rect width="1500" height="780" rx="26" fill="url(#paper)"/>
+<rect width="1500" height="780" rx="26" fill="url(#grid)"/>
+<rect x="24" y="24" width="1452" height="732" rx="25" fill="none" stroke="#DDE6F1" stroke-width="1.4"/>
+<path d="M58 42V738" stroke="#D8E5EF" stroke-width="1.5"/>
+<rect x="44" y="52" width="28" height="28" rx="8" fill="url(#blue)"/>
+<text x="58" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">E</text>
+<text x="58" y="714" transform="rotate(-90 58 714)" font-size="9" font-weight="700" letter-spacing="2.2" fill="#6D879B">MLOPS ARCHITECTURE</text>
 
-<!-- Stage 1: independent inputs -->
-<text x="70" y="205" class="zone">01  /  DATA TRUST BOUNDARY</text>
+<!-- Header typography follows the banner's title and accent treatment -->
+<text x="112" y="69" class="eyebrow">CUSTOMER CHURN  /  END-TO-END ARCHITECTURE</text>
+<text x="106" y="137" class="headline">From data to inference.</text>
+<path d="M112 158H176" stroke="url(#blue)" stroke-width="4" stroke-linecap="round"/>
+<text x="112" y="190" class="subhead">Four connected stages turn validated customer data into a controlled prediction service.</text>
+
+<!-- Four large stage cards repeat the banner's exact card language and horizontal rhythm -->
 <g filter="url(#shadow)">
-  <rect x="70" y="235" width="230" height="116" rx="17" class="source"/>
-  <rect x="70" y="382" width="230" height="116" rx="17" class="source"/>
-  <rect x="365" y="285" width="280" height="230" rx="22" class="gate"/>
+  <rect x="112" y="236" width="300" height="258" rx="18" class="panel"/>
+  <rect x="438" y="236" width="300" height="258" rx="18" class="panel"/>
+  <rect x="764" y="236" width="300" height="258" rx="18" class="panel"/>
+  <rect x="1090" y="236" width="300" height="258" rx="18" class="panel"/>
 </g>
-<g>
-  <rect x="91" y="255" width="34" height="30" rx="8" fill="#E8F5F9"/>
-  <path d="M100 263H116M100 270H116M100 277H111" stroke="#278FB0" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="139" y="265" class="step">INCOMING DELIVERY</text>
-  <text x="91" y="312" class="title">Customer batch</text>
-  <text x="91" y="333" class="copy">kundbas_ny_leverans.csv</text>
 
-  <rect x="91" y="402" width="34" height="30" rx="8" fill="#E8F5F9"/>
-  <path d="M100 410H116M100 417H116M100 424H111" stroke="#278FB0" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="139" y="412" class="step">REFERENCE BASELINE</text>
-  <text x="91" y="459" class="title">Trusted dataset</text>
-  <text x="91" y="480" class="copy">data/kundbas.csv</text>
-
-  <text x="391" y="322" class="step">VALIDATION GATE</text>
-  <text x="391" y="359" class="title">Is the data safe to train on?</text>
-  <path d="M391 378H615" stroke="#D7E8EF"/>
-  <circle cx="400" cy="405" r="4" fill="#269BB9"/>
-  <text x="414" y="409" class="copy">Pandera schema checks</text>
-  <circle cx="400" cy="439" r="4" fill="#269BB9"/>
-  <text x="414" y="443" class="copy">Volume, feature &amp; category drift</text>
-  <circle cx="400" cy="473" r="4" fill="#269BB9"/>
-  <text x="414" y="477" class="copy">Churn-rate shift check</text>
-  <rect x="391" y="487" width="222" height="17" rx="8.5" class="pill"/>
-  <text x="502" y="499" text-anchor="middle" class="pillText">FAIL  →  TRAINING BLOCKED</text>
+<!-- Stage-to-stage arrows -->
+<g class="arrow">
+  <path d="M412 364H429M421 356L429 364L421 372"/>
+  <path d="M738 364H755M747 356L755 364L747 372"/>
+  <path d="M1064 364H1081M1073 356L1081 364L1073 372"/>
 </g>
-<path d="M300 293H329V350H356" class="line"/>
-<path d="M300 440H329V450H356" class="line"/>
 
-<!-- Stage 2: code gate and model factory -->
-<text x="700" y="205" class="zone">02  /  MODEL FACTORY</text>
+<!-- 01 DATA: grid/document motif -->
+<g transform="translate(262 294)" stroke="#2493BF" stroke-width="2" fill="none" stroke-linecap="round">
+  <rect x="-28" y="-23" width="56" height="46" rx="7" fill="#E4F4FA"/>
+  <path d="M-17 -11H17M-17 0H17M-17 11H7"/>
+  <circle cx="17" cy="11" r="2" fill="#347FAF" stroke="none"/>
+</g>
+<g text-anchor="middle">
+  <text x="262" y="349" class="stage">01 · DATA</text>
+  <text x="262" y="380" class="cardTitle">Validate every delivery</text>
+  <text x="262" y="413" class="detail">Customer CSV + reference baseline</text>
+  <text x="262" y="437" class="detail">Pandera schema validation</text>
+  <text x="262" y="461" class="detail">Statistical drift checks</text>
+  <text x="262" y="479" class="micro">INVALID DATA BLOCKS CI</text>
+</g>
+
+<!-- 02 MODEL: connected metric nodes -->
+<g transform="translate(588 294)" stroke="#347FAF" stroke-width="2" fill="none" stroke-linecap="round">
+  <path d="M-28 15L-9 -5L7 7L28 -20"/>
+  <path d="M17 -20H28V-9"/>
+  <circle cx="-28" cy="15" r="4.5" fill="#E4F4FA"/>
+  <circle cx="-9" cy="-5" r="4.5" fill="#E4F4FA"/>
+  <circle cx="7" cy="7" r="4.5" fill="#E4F4FA"/>
+  <circle cx="28" cy="-20" r="4.5" fill="#E4F4FA"/>
+</g>
+<g text-anchor="middle">
+  <text x="588" y="349" class="stage">02 · MODEL</text>
+  <text x="588" y="380" class="cardTitle">Train &amp; evaluate</text>
+  <text x="588" y="413" class="detail">Ruff + pytest code checks</text>
+  <text x="588" y="437" class="detail">scikit-learn training pipeline</text>
+  <text x="588" y="461" class="detail">ROC AUC ≥ 0.740 · regression ≤ 0.020</text>
+  <text x="588" y="479" class="micro">ONLY APPROVED MODELS CONTINUE</text>
+</g>
+
+<!-- 03 API: endpoint brackets -->
+<g transform="translate(914 294)" stroke="#347FAF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-22 -23H-31V23H-22M22 -23H31V23H22"/>
+  <circle cx="0" cy="0" r="23" stroke="#C7DFEA" fill="#E4F4FA"/>
+  <path d="M-10 0H10M0 -10V10"/>
+</g>
+<g text-anchor="middle">
+  <text x="914" y="349" class="stage">03 · API</text>
+  <text x="914" y="380" class="cardTitle">Package the service</text>
+  <text x="914" y="413" class="detail">model.joblib + metrics.json</text>
+  <text x="914" y="437" class="detail">SHA-256 verified before loading</text>
+  <text x="914" y="461" class="detail">FastAPI · GET /health · POST /predict</text>
+  <text x="914" y="479" class="micro">DOCKER BUILD + SMOKE TEST</text>
+</g>
+
+<!-- 04 SHIP: container/check motif -->
+<g transform="translate(1240 294)" stroke="#587FB8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-29 -12L0 -27L29 -12V16L0 31L-29 16Z" fill="#E4F4FA"/>
+  <path d="M-29 -12L0 4L29 -12M0 4V31"/>
+  <path d="M-10 -1L-3 6L12 -11" stroke="#2493BF" stroke-width="2.8"/>
+</g>
+<g text-anchor="middle">
+  <text x="1240" y="349" class="stage">04 · SHIP</text>
+  <text x="1240" y="380" class="cardTitle">Deploy with control</text>
+  <text x="1240" y="413" class="detail">GHCR · commit-SHA image tags</text>
+  <text x="1240" y="437" class="detail">Kubernetes · 2 replicas</text>
+  <text x="1240" y="461" class="detail">Rolling updates · readiness/liveness</text>
+  <text x="1240" y="479" class="micro">PRODUCTION ENVIRONMENT GATE</text>
+</g>
+
+<!-- Approved artifact strip -->
+<rect x="112" y="536" width="1278" height="70" rx="15" fill="#F5FAFC" stroke="#D7E7EF" stroke-width="1.2"/>
+<text x="138" y="563" class="smallLabel">APPROVED MODEL ARTIFACT</text>
+<text x="138" y="586" font-size="13" font-weight="700" fill="#315D7A">model.joblib  ·  metrics.json  ·  commit + data lineage  ·  SHA-256 checksum</text>
+<path d="M1080 571H1358" stroke="#D5E6EF" stroke-width="1"/>
+<text x="1360" y="576" text-anchor="end" class="micro">VERSIONED AFTER QUALITY GATES</text>
+
+<!-- Supporting flows -->
 <g filter="url(#shadow)">
-  <rect x="700" y="235" width="220" height="130" rx="18" class="source"/>
-  <rect x="700" y="410" width="220" height="105" rx="18" class="source"/>
-  <rect x="980" y="285" width="250" height="190" rx="22" class="engine"/>
-  <rect x="1290" y="285" width="250" height="190" rx="22" class="artifact"/>
+  <rect x="112" y="632" width="610" height="86" rx="15" class="panel"/>
+  <rect x="744" y="632" width="646" height="86" rx="15" class="panel"/>
 </g>
-<g>
-  <text x="724" y="266" class="step">CI CODE GATE</text>
-  <text x="724" y="302" class="title">Ruff + pytest</text>
-  <text x="724" y="330" class="copy">Linting and automated test suite</text>
-  <rect x="724" y="342" width="170" height="8" rx="4" fill="#DCEEF3"/>
-  <rect x="724" y="342" width="126" height="8" rx="4" fill="url(#cyan)"/>
+<text x="138" y="660" class="smallLabel">OPTIONAL  /  EXPERIMENT TRACKING</text>
+<text x="138" y="690" class="cardTitle">MLflow</text>
+<text x="238" y="690" class="detail">Parameters · metrics · lineage · model registry</text>
 
-  <text x="724" y="441" class="step">TRAINING JOB</text>
-  <text x="724" y="473" class="title">scikit-learn pipeline</text>
-  <text x="724" y="494" class="copy">Features · fit · candidate model</text>
+<text x="770" y="660" class="smallLabel">PARALLEL CI OUTPUT  /  MAIN BRANCH</text>
+<text x="770" y="690" class="cardTitle">Customer scoring</text>
+<text x="930" y="690" class="detail">Verified model → call_list.csv</text>
 
-  <circle cx="1018" cy="326" r="15" fill="#E6F4F8"/>
-  <path d="M1011 326L1017 332L1026 320" fill="none" stroke="#258EAE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="1045" y="330" class="step">MODEL EVALUATION</text>
-  <text x="1006" y="374" class="title">Two approval checks</text>
-  <rect x="1006" y="393" width="198" height="29" rx="8" fill="#F2F8FA"/>
-  <text x="1020" y="412" class="copy">ROC AUC ≥ 0.740</text>
-  <rect x="1006" y="431" width="198" height="29" rx="8" fill="#F2F8FA"/>
-  <text x="1020" y="450" class="copy">Regression tolerance ≤ 0.020</text>
-
-  <text x="1316" y="326" class="step">APPROVED ARTIFACT</text>
-  <text x="1316" y="370" class="title">Versioned model</text>
-  <text x="1316" y="400" class="copy">model-<commit-sha></text>
-  <path d="M1316 416H1512" stroke="#D1E4EC"/>
-  <text x="1316" y="441" class="copy">model.joblib + metrics.json</text>
-  <text x="1316" y="462" class="copy">Commit/data lineage · SHA-256</text>
-</g>
-
-<!-- Dependency/convergence wiring -->
-<path d="M645 398H672V300H688" class="line"/>
-<path d="M920 300H950V365H968" class="line"/>
-<path d="M920 462H950V420H968" class="soft"/>
-<path d="M1230 380H1278" class="line"/>
-
-<!-- Stage 3: release branch -->
-<text x="70" y="585" class="zone">03  /  RELEASE PATH</text>
-<text x="70" y="613" class="intro">Only the approved, checksum-verified model is packaged and promoted.</text>
-<path d="M1415 475V550H185V650" class="line"/>
-<g filter="url(#shadow)">
-  <rect x="70" y="650" width="300" height="155" rx="20" class="runtime"/>
-  <rect x="425" y="650" width="300" height="155" rx="20" class="runtime"/>
-  <rect x="780" y="650" width="300" height="155" rx="20" class="runtime"/>
-  <rect x="1135" y="650" width="395" height="155" rx="20" fill="#F0F7FA" stroke="#8CB9CB" stroke-width="1.6"/>
-</g>
-<path d="M370 728H413" class="line"/>
-<path d="M725 728H768" class="line"/>
-<path d="M1080 728H1123" class="line"/>
-<g>
-  <text x="96" y="686" class="step">01  /  PACKAGE</text>
-  <text x="96" y="724" class="title">Docker build</text>
-  <text x="96" y="753" class="copy">Multi-stage · non-root runtime</text>
-  <text x="96" y="778" class="micro">CONTAINER SMOKE TEST</text>
-
-  <text x="451" y="686" class="step">02  /  DISTRIBUTE</text>
-  <text x="451" y="724" class="title">GitHub Container Registry</text>
-  <text x="451" y="753" class="copy">Commit-SHA + latest tags</text>
-  <text x="451" y="778" class="micro">linux/amd64  +  linux/arm64</text>
-
-  <text x="806" y="686" class="step">03  /  AUTHORIZE</text>
-  <text x="806" y="724" class="title">Production environment</text>
-  <text x="806" y="753" class="copy">GitHub Environment approval gate</text>
-  <text x="806" y="778" class="micro">PINNED IMAGE DIGEST / COMMIT SHA</text>
-
-  <text x="1162" y="686" class="step">04  /  RUN</text>
-  <text x="1162" y="724" class="title">Kubernetes + FastAPI</text>
-  <text x="1162" y="753" class="copy">2 replicas · rolling update · probes</text>
-  <rect x="1162" y="770" width="330" height="22" rx="11" fill="#E1F1F6"/>
-  <text x="1327" y="785" text-anchor="middle" class="pillText">GET /health   ·   POST /predict</text>
-</g>
-
-<!-- Stage 4: parallel observability and scoring outputs -->
-<text x="70" y="865" class="zone">04  /  PARALLEL OUTPUTS</text>
-<path d="M1415 475V840H390V875" class="soft"/>
-<path d="M1415 475V850H1120V875" class="soft"/>
-<g filter="url(#shadow)">
-  <rect x="70" y="885" width="650" height="95" rx="17" class="source"/>
-  <rect x="780" y="885" width="750" height="95" rx="17" class="source"/>
-</g>
-<g>
-  <text x="96" y="916" class="step">OPTIONAL  /  EXPERIMENT TRACKING</text>
-  <text x="96" y="947" class="title">MLflow</text>
-  <text x="196" y="947" class="copy">Logs parameters, metrics, lineage and model registry entry</text>
-
-  <text x="806" y="916" class="step">MAIN-BRANCH  /  CUSTOMER SCORING</text>
-  <text x="806" y="947" class="title">Call-list output</text>
-  <text x="956" y="947" class="copy">Verifies approved model → scores customers → call_list.csv</text>
-</g>
-
-<text x="70" y="1010" class="micro">VALIDATE FIRST  ·  APPROVE THE MODEL  ·  PROMOTE ONLY VERIFIED ARTIFACTS</text>
-<text x="1530" y="1010" text-anchor="end" class="micro">CUSTOMER CHURN / MLOPS</text>
+<text x="112" y="741" class="micro">PANDERA  ·  MLFLOW  ·  FASTAPI  ·  DOCKER  ·  CI / CD  ·  KUBERNETES</text>
+<text x="1390" y="741" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="1.7" fill="#6D879B">REPRODUCIBLE  ·  TESTED  ·  TRACEABLE</text>
 </svg>
