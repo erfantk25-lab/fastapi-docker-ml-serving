@@ -272,135 +272,103 @@ To protect the model from retraining on skewed or incomplete data deliveries tha
 
 ## 📁 Project Structure
 
+The repository is organised around the training package, validation, deployment and reproducible checks. Model outputs are generated locally or by CI and are not source files.
+
 ```text
-ci-cd-pipeline/
+fastapi-docker-ml-serving/
 ├── .github/
-│   ├── actions/
-│   │   └── setup-project/
-│   │       └── action.yml
+│   ├── actions/setup-project/
 │   └── workflows/
 │       └── ci.yml
 ├── analysis/
 │   └── seed_variance.py
+├── assets/
+│   └── erfan-customer-churn-mlops-banner.svg
 ├── config/
 │   └── model_baseline.json
 ├── data/
 │   ├── kundbas.csv
 │   ├── kundbas_ny_leverans.csv
 │   └── kundbas_drift_leverans.csv
+├── docs/
+│   ├── architecture.svg
+│   ├── model_performance.svg
+│   ├── model_metrics.svg
+│   └── demo captures and MLflow evidence
+├── k8s/
+├── scripts/
+│   ├── capture_demo.py
+│   └── render_metrics.py
+├── src/churn/
+│   ├── api.py
+│   ├── artifact_integrity.py
+│   ├── data.py
+│   ├── drift.py
+│   ├── evaluate.py
+│   ├── model.py
+│   ├── regression_gate.py
+│   ├── register.py
+│   ├── score.py
+│   ├── tracking.py
+│   └── demo.html
+├── tests/
 ├── validation/
 │   └── schema.py
-├── docs/
-│   ├── fastapi_prediction_prompt.png
-│   ├── fastapi_prediction_response.png
-│   ├── mlflow_ci_run.png
-│   └── mlflow_registry_champion.png
-├── outputs/
-│   ├── model.joblib
-│   ├── metrics.json
-│   ├── model.joblib.sha256
-│   └── call_list.csv
-├── src/
-│   └── churn/
-│         ├── __init__.py
-│         ├── api.py
-│         ├── artifact_integrity.py
-│         ├── data.py
-│         ├── drift.py
-│         ├── evaluate.py
-│         ├── model.py
-│         ├── regression_gate.py
-│         ├── register.py
-│         ├── score.py
-│         └── tracking.py
-├── tests/
-│   ├── smoke_test.py
-│   ├── test_artifact_integrity.py
-│   ├── test_api.py
-│   ├── test_data.py
-│   ├── test_features.py
-│   ├── test_regression_gate.py
-│   ├── test_model.py
-│   ├── test_register.py
-│   └── test_tracking.py
-├── scripts/\n│   ├── capture_demo.py\n│   └── render_metrics.py\n├── create_issues.py
-├── issues_followup.json
-├── issues.json
-├── .dockerignore
-├── .gitignore
 ├── Dockerfile
 ├── pyproject.toml
 ├── README.md
 └── uv.lock
 ```
 
-## 🛠️ Development Roadmap & Task Status
+Generated files such as `outputs/model.joblib`, `outputs/metrics.json` and `outputs/call_list.csv` are created by the pipeline. They are intentionally not presented as checked-in source files.
 
-*(Team: Please update the status of your assigned tasks below when you merge your PR!)*
+## 🎯 Engineering Scope & Project Status
 
-### 1. Infrastructure & Setup
-- [x] Create project board and generate backlog issues
-- [x] Migrate dependency management to `uv` and generate lockfile
+This repository is an educational MLOps case study based on a collaborative course project. The original collaborators are credited below. The repository also documents an individual Kubernetes deployment/CD mini-project; it should not be read as a claim that every part of the original collaborative pipeline was built independently.
 
-### 2. CI/CD & Testing
-- [x] Verify branch protection and required status checks
-- [x] Set up CI pipeline for code quality (Linting/Formatting)
-- [x] Create Pandera schema for data validation
-- [x] Set up CI pipeline for Pandera data validation tests
-- [x] Set up CI pipeline for model training and unit tests
-- [X] Verify that invalid data blocks training in the actual pipeline
+**Implemented and documented capabilities**
+- [x] Reproducible Python environment with `uv` and a committed lockfile
+- [x] Automated linting and tests across Python 3.11–3.13
+- [x] Schema validation and statistical drift gates before training
+- [x] Model evaluation, baseline regression gate and artifact lineage
+- [x] SHA-256 integrity verification at evaluation, packaging and API startup
+- [x] Optional MLflow experiment tracking and model registration
+- [x] FastAPI prediction service and browser demo
+- [x] Docker build, live-container smoke test and GHCR publishing
+- [x] Kubernetes manifests, rollout checks and deployment documentation
 
-### 3. Machine Learning
-- [X] Analyze model thresholds and document findings
-- [ ] Refine feature engineering pipeline
-- [X] Version approved model artifacts with commit and data metadata
-- [X] Verify that failing model evaluation prevents publication
-- [x] Track experiments and register approved models with MLflow (optional step)
+**Further improvements**
+- [ ] Compare Logistic Regression with at least one tree-based baseline using the same split strategy
+- [ ] Add calibration and threshold-selection analysis tied to the operational cost of false positives/negatives
+- [ ] Use a persistent shared MLflow tracking backend for cross-run history
+- [ ] Add a deployment runbook with a verified rollback example for a fresh environment
 
-### 4. Model Serving & FastAPI
+These are improvement opportunities, not claims that the current pipeline is broken. Model quality numbers are dataset- and split-specific and should be re-evaluated when the data or feature pipeline changes.
 
-- [X] Add FastAPI prediction endpoint (`POST /predict`)
-- [X] Add health endpoint (`GET /health`)
-- [X] Add automated API tests
-- [X] Document how to run and test the API locally
+## 👥 Collaborators & Attribution
 
-### 5. Docker & Artifact Publishing
+The original course project was collaboratively developed with:
+- [Lilit Ajoyan](https://github.com/LAjoyan)
+- [Erfan Tahmasebi](https://github.com/erfantk25-lab)
+- [Leo Lindqvist Kröhnert](https://github.com/LeoLindqvist123)
+- [Josefin Lesley](https://github.com/Josefin3647)
 
-- [x] Create Dockerfile for the model-serving application
-- [x] Build and run the Docker image
-- [x] Add a container smoke test
-- [x] Push verified images to GitHub Container Registry (GHCR)
-- [x] Tag published images with the relevant commit SHA
-
-### 6. Documentation & Final Verification
-
-- [ ] Update README to reflect the completed pipeline
-- [ ] Capture a successful end-to-end pipeline run
-- [ ] Capture a run where invalid data stops validation
-- [ ] Prepare final repository, commit and PR/review links for submission
-
-## 👥 Collaborators
-
-This project is collaboratively developed by:
-* [Lilit Ajoyan](https://github.com/LAjoyan)
-* [Erfan Tahmasebi](https://github.com/erfantk25-lab)
-* [Leo Lindqvist Kröhnert](https://github.com/LeoLindqvist123)
-* [Josefin Lesley](https://github.com/Josefin3647)
+The Kubernetes deployment/CD mini-project is documented separately below as an individual extension. The original team repository and collaborators remain credited.
 
 ---
 
-## Kubernetes Deployment & CD (Mini-Project)
+## ☸️ Kubernetes Deployment & CD — Individual Mini-Project
 
-The individual deployment mini-project documents deployment to local `kind` and the course cluster.
+This extension documents deployment to local `kind` and the course cluster.
 
 - **Immutable releases:** Kubernetes manifests pin images to the full commit SHA.
-- **Multi-architecture:** CI builds `linux/amd64` and `linux/arm64` images with QEMU and Buildx.
-- **Safe rollout:** two replicas use `RollingUpdate` with `maxUnavailable: 0` and `maxSurge: 1`; readiness/liveness probes call `/health`.
-- **Resource and security controls:** namespace-compatible CPU/memory limits and a restricted, non-root container security context.
-- **Deployment gate:** the CD job runs on pushes to `main`, uses the `production` GitHub Environment for approval, and verifies rollout completion.
-- **Operations plan:** validate schema and drift before training; gate releases on ROC AUC and regression checks; roll back unhealthy releases with `kubectl rollout undo`.
+- **Multi-architecture images:** CI builds `linux/amd64` and `linux/arm64` images with QEMU and Buildx.
+- **Controlled rollout:** two replicas use `RollingUpdate` with `maxUnavailable: 0` and `maxSurge: 1`; readiness and liveness probes call `/health`.
+- **Runtime controls:** resource requests/limits and a restricted, non-root container security context.
+- **Deployment gate:** the CD job runs on pushes to `main`, uses the `production` GitHub Environment for approval and verifies rollout completion.
+- **Operations:** validate schema and drift before training, gate releases on model quality and roll back unhealthy deployments with `kubectl rollout undo`.
 
-The course-cluster configuration and namespace are specific to the original learning environment; adapt them before deploying elsewhere.
+The course-cluster configuration and namespace are specific to the original learning environment. Adapt them before deploying to another cluster.
 
 ### AI Usage Disclosure
 AI tools were used as a sounding board to structure Kubernetes manifests (`deployment.yaml`, `service.yaml`) within `student-quota`, diagnose the `aarch64` vs `x86_64` architecture mismatch (`exec format error`) and configure multi-arch Buildx builds in GitHub Actions, and refine the documentation. All configurations, rollouts, and rollbacks were tested and verified in both `kind` and the course cluster.
