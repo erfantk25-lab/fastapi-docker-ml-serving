@@ -1,6 +1,20 @@
 ![Customer Churn MLOps — Erfan Tahmasebi](https://raw.githubusercontent.com/erfantk25-lab/fastapi-docker-ml-serving/main/assets/erfan-customer-churn-mlops-banner.svg)
 
-# Customer Churn MLOps — FastAPI, Docker & Kubernetes
+<h1 align="center">Customer Churn MLOps — FastAPI, Docker &amp; Kubernetes</h1>
+
+<p align="center">
+  <em>An end-to-end, reproducible ML delivery pipeline — from validated data to a deployable prediction API.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white" alt="Python 3.11 to 3.13" />
+  <img src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Orchestration-Kubernetes-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes" />
+  <img src="https://img.shields.io/badge/Tracking-MLflow-0194E2?logo=mlflow&logoColor=white" alt="MLflow" />
+</p>
+
+An educational MLOps project for predicting [customer churn for Saldes Mobil AB](https://github.com/saldes-education/saldes-mobil-churn). It brings together data validation, model training and evaluation, artifact lineage, a FastAPI inference service, Docker packaging, automated CI/CD, and an individually documented Kubernetes deployment mini-project. The repository includes reproducible local commands and automated checks, so the pipeline can be explored without deploying to a cluster.
 
 ## 🧰 Technology Stack
 
@@ -17,7 +31,26 @@
 
 </div>
 
-An educational MLOps project for predicting [customer churn for Saldes Mobil AB](https://github.com/saldes-education/saldes-mobil-churn). It combines data validation, model training and evaluation, model artifact lineage, a FastAPI inference service, Docker packaging, automated CI/CD, and an individually documented Kubernetes deployment mini-project. The repository includes reproducible local commands and automated checks so the pipeline can be inspected without deploying it to a cluster.
+## Project at a glance
+
+| Stage | What is demonstrated |
+|---|---|
+| **Validate** | Pandera schema checks and statistical drift gates |
+| **Train & evaluate** | Reproducible training, multi-seed analysis and model quality gates |
+| **Track & protect** | MLflow experiments, model lineage and SHA-256 integrity checks |
+| **Serve & package** | FastAPI predictions, Docker images and live-container smoke tests |
+| **Deploy** | GitHub Actions CI/CD and Kubernetes rollout controls |
+
+<details>
+<summary><strong>On this page</strong></summary>
+
+**Explore:** [Architecture](#-architecture) · [Quick start](#-quick-start) · [FastAPI demo](#fastapi) · [Data validation](#-data-validation) · [Model performance](#-model-performance)
+
+**Model lifecycle:** [Versioning & lineage](#-model-versioning--lineage) · [MLflow](#-experiment-tracking--model-registry-mlflow) · [Data drift](#-statistical-data-drift--safe-data-delivery-vg)
+
+**Delivery & project:** [Docker & CI/CD](#-docker-packaging-smoke-test--ghcr) · [Project structure](#-project-structure) · [Scope & status](#-engineering-scope--project-status) · [Attribution](#-collaborators--attribution) · [Kubernetes mini-project](#-kubernetes-deployment--cd--individual-mini-project)
+
+</details>
 
 ## 🏗️ Architecture
 
@@ -25,12 +58,13 @@ An educational MLOps project for predicting [customer churn for Saldes Mobil AB]
 <img src="docs/architecture.svg" width="100%" alt="Customer Churn MLOps architecture: data validation, model training and quality gates, artifact versioning, Docker packaging, GHCR publishing and Kubernetes deployment" />
 </div>
 
-Data is validated before training. CI gates model quality, versions approved artifacts, builds and smoke-tests the Docker image, then publishes and deploys it. FastAPI verifies the model checksum before inference.
-
+**Pipeline flow:** data validation → model training and quality gates → versioned artifacts → Docker packaging → GHCR publishing → Kubernetes deployment. FastAPI verifies the model checksum before loading the model for inference.
 
 ## 🚀 Quick Start
 
 **Prerequisites:** Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+### 1. Install
 
 Clone this repository (not the original team repository), then install the locked dependencies:
 
@@ -40,12 +74,16 @@ cd fastapi-docker-ml-serving
 uv sync --all-extras
 ```
 
-Run the same code-quality and test checks used in CI:
+### 2. Check code quality and tests
+
+Run the same checks used in CI:
 
 ```bash
 uv run ruff check .
 uv run pytest
 ```
+
+### 3. Train the model
 
 Train the model and generate its local artifacts:
 
@@ -54,6 +92,7 @@ uv run python -m churn.model
 ```
 
 Training writes `outputs/model.joblib` and `outputs/metrics.json`.
+
 ## FastAPI
 
 The API predicts customer churn using the trained model.
@@ -66,9 +105,11 @@ uv run uvicorn churn.api:app --reload
 
 Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to test the endpoints.
 
-- `GET /health` — checks model availability.
-- `POST /predict` — returns a churn prediction and probability.
-- `GET /demo` — serves an interactive browser demo with fictional customer inputs.
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Checks model availability |
+| `POST /predict` | Returns a churn prediction and probability |
+| `GET /demo` | Serves the interactive browser demo with fictional customer inputs |
 
 ### Interactive browser demo
 
@@ -91,23 +132,25 @@ uv run python scripts/capture_demo.py
 
 The script saves `docs/demo_input.png`, `docs/demo_prediction.png` and `docs/demo_prediction.gif`. It refuses to save a result if the live API/model is unhealthy or the prediction fails. CI also captures these files against the container started for its real API smoke test and commits updated captures to `main`.
 
-<div align="center">
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Live demo — input</strong><br />
+      <img src="docs/demo_input.png" width="100%" alt="Real browser screenshot of the customer churn demo before prediction" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Live demo — prediction</strong><br />
+      <img src="docs/demo_prediction.png" width="100%" alt="Real browser screenshot showing the prediction returned by the running FastAPI model" />
+    </td>
+  </tr>
+</table>
 
-**Live demo — input**
+<p align="center">
+  <strong>Prediction flow</strong><br />
+  <img src="docs/demo_prediction.gif" width="88%" alt="Short GIF transitioning from customer input to the real prediction result" />
+</p>
 
-<img src="docs/demo_input.png" width="100%" alt="Real browser screenshot of the customer churn demo before prediction" />
-
-**Live demo — prediction result**
-
-<img src="docs/demo_prediction.png" width="100%" alt="Real browser screenshot showing the prediction returned by the running FastAPI model" />
-
-**Prediction flow**
-
-<img src="docs/demo_prediction.gif" width="100%" alt="Short GIF transitioning from customer input to the real prediction result" />
-
-</div>
-
-Run API tests:
+### API tests
 
 ```bash
 uv run pytest tests/test_api.py
@@ -221,15 +264,25 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). CI also uploads the trackin
 uv run pytest tests/test_tracking.py tests/test_register.py
 ```
 
-![MLflow run logged by CI, with metrics, params, lineage tags and the registered model](docs/mlflow_ci_run.png)
-
-![churn-model in the MLflow Model Registry, with version 1 as champion](docs/mlflow_registry_champion.png)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>CI experiment run</strong><br />
+      <img src="docs/mlflow_ci_run.png" width="100%" alt="MLflow run logged by CI, with metrics, params, lineage tags and the registered model" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Model Registry</strong><br />
+      <img src="docs/mlflow_registry_champion.png" width="100%" alt="churn-model in the MLflow Model Registry, with version 1 as champion" />
+    </td>
+  </tr>
+</table>
 
 ## 🐳 Docker Packaging, Smoke Test & GHCR
 
 The approved churn model and FastAPI service are packaged into a Docker image, verified with an automated smoke test, and published to GitHub Container Registry (`ghcr.io`).
 
 ### Build and run locally
+
 Make sure the model has been trained first (`uv run python -m churn.model`), then build and start the container:
 ```bash
 docker build -t churn-api:local .
@@ -237,6 +290,7 @@ docker run -d --name churn-test-service -p 8000:8000 churn-api:local
 ```
 
 ### Run the container smoke test
+
 The smoke test (`tests/smoke_test.py`) polls `GET /health` until the container is ready and verifies that `POST /predict` returns a valid prediction (`0` or `1`) and probability (`0.0–1.0`):
 ```bash
 uv run python tests/smoke_test.py http://localhost:8000
@@ -245,9 +299,10 @@ docker rm -f churn-test-service
 
 ### CI/CD & GHCR Publishing
 In `.github/workflows/ci.yml`, the `package` job runs after `evaluate`:
+
 1. Downloads the approved `model-<sha>` artifact.
 2. Builds the Docker image and runs `tests/smoke_test.py` against the live container.
-3. On `push` events to `main`, pushes the verified image to `ghcr.io/erfantk25-lab/fastapi-docker-ml-serving/churn-api` tagged with both `<commit-sha>` and `latest`.
+3. On pushes to `main`, publishes the verified image to `ghcr.io/erfantk25-lab/fastapi-docker-ml-serving/churn-api` with both the commit SHA and `latest` tags.
 
 ### 🚀 Docker Optimization & Resource Management
 
@@ -263,12 +318,21 @@ These are one-off measured build comparisons, not continuous performance guarant
 
 ## 🛡️ Statistical Data Drift & Safe Data Delivery (VG)
 
-To protect the model from retraining on skewed or incomplete data deliveries that still pass static Pandera schema rules, `src/churn/drift.py` compares incoming deliveries against `data/kundbas.csv`:
-- **Volume Sanity Check:** Fails if row count drops below 50% of the reference dataset.
-- **Numeric Feature Drift (`MAX_MEAN_SHIFT_STD = 0.50`):** Fails if any raw numeric feature mean shifts by more than 0.50 standard deviations.
-- **Unseen Categories:** Fails if new categories appear in `region` or `abonnemang`.
-- **Target Rate Drift (`MAX_TARGET_DIFF = 0.15`):** Fails if the churn rate (`avslutat`) shifts by more than 15 percentage points.
-- **CI & Local Usage:** Runs in the `validate` job before `train` on `data/kundbas.csv` (expected: pass) and `data/kundbas_drift_leverans.csv` (passes Pandera schema, expected to fail drift check via `uv run python -m churn.drift data/kundbas_drift_leverans.csv data/kundbas.csv`) and is tested via `uv run python -m pytest tests/test_data.py`.
+To prevent retraining on skewed or incomplete deliveries that pass static schema checks, `src/churn/drift.py` compares each incoming dataset with `data/kundbas.csv`.
+
+| Drift gate | Failure condition |
+|---|---|
+| **Dataset volume** | Row count falls below 50% of the reference dataset |
+| **Numeric feature shift** | Any raw numeric feature mean shifts by more than 0.50 standard deviations (`MAX_MEAN_SHIFT_STD = 0.50`) |
+| **Unseen categories** | New values appear in `region` or `abonnemang` |
+| **Target rate** | Churn rate (`avslutat`) shifts by more than 15 percentage points (`MAX_TARGET_DIFF = 0.15`) |
+
+The CI `validate` job checks the reference dataset (expected: pass), a known drifted delivery (expected: fail the drift gate), and a new delivery. The drift scenario can also be run locally:
+
+```bash
+uv run python -m churn.drift data/kundbas_drift_leverans.csv data/kundbas.csv
+uv run python -m pytest tests/test_data.py
+```
 
 ## 📁 Project Structure
 
