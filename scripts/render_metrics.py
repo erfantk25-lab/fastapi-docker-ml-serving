@@ -40,21 +40,54 @@ def main() -> None:
     rows = (len(cards) + cols - 1) // cols
     height = 100 + rows * (card_h + gap)
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}">'
+        ),
         '<rect width="100%" height="100%" rx="24" fill="#071426"/>',
-        '<text x="36" y="48" fill="#42d9f5" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">MODEL EVALUATION · LATEST TRAINING RUN</text>',
+        (
+            '<text x="36" y="48" fill="#42d9f5" '
+            'font-family="Arial,sans-serif" font-size="15" '
+            'font-weight="700" letter-spacing="2">'
+            'MODEL EVALUATION · LATEST TRAINING RUN</text>'
+        ),
     ]
     for index, (label, value, note) in enumerate(cards):
         col, row = index % cols, index // cols
         x, y = 36 + col * (card_w + gap), 72 + row * (card_h + gap)
         bar_width = max(0, min(1, value)) * (card_w - 44)
         parts.extend([
-            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="16" fill="#102b49" stroke="#29445e"/>',
-            f'<text x="{x + 20}" y="{y + 30}" fill="#b9ccdc" font-family="Arial,sans-serif" font-size="14">{label}</text>',
-            f'<text x="{x + 20}" y="{y + 72}" fill="#f2f7fc" font-family="Arial,sans-serif" font-size="30" font-weight="700">{value:.3f}</text>',
-            f'<rect x="{x + 20}" y="{y + 88}" width="{card_w - 40}" height="7" rx="4" fill="#1b344e"/>',
-            f'<rect x="{x + 20}" y="{y + 88}" width="{bar_width:.1f}" height="7" rx="4" fill="#42d9f5"/>',
-            f'<text x="{x + 20}" y="{y + 119}" fill="#91a9bf" font-family="Arial,sans-serif" font-size="10">{note}</text>',
+            (
+                f'<rect x="{x}" y="{y}" width="{card_w}" '
+                f'height="{card_h}" rx="16" '
+                'fill="#102b49" stroke="#29445e"/>'
+            ),
+            (
+                f'<text x="{x + 20}" y="{y + 30}" fill="#b9ccdc" '
+                'font-family="Arial,sans-serif" font-size="14">'
+                f'{label}</text>'
+            ),
+            (
+                f'<text x="{x + 20}" y="{y + 72}" fill="#f2f7fc" '
+                'font-family="Arial,sans-serif" font-size="30" '
+                f'font-weight="700">{value:.3f}</text>'
+            ),
+            (
+                f'<rect x="{x + 20}" y="{y + 88}" '
+                f'width="{card_w - 40}" height="7" rx="4" '
+                'fill="#1b344e"/>'
+            ),
+            (
+                f'<rect x="{x + 20}" y="{y + 88}" '
+                f'width="{bar_width:.1f}" height="7" rx="4" '
+                'fill="#42d9f5"/>'
+            ),
+            (
+                f'<text x="{x + 20}" y="{y + 119}" fill="#91a9bf" '
+                'font-family="Arial,sans-serif" font-size="10">'
+                f'{note}</text>'
+            ),
         ])
     parts.append('</svg>')
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
