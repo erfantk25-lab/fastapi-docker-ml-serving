@@ -29,11 +29,25 @@ def main() -> None:
     for threshold in (0.3, 0.4, 0.5, 0.6, 0.7):
         prefix = f"threshold_{threshold:.1f}"
         if all(f"{prefix}_{name}" in metrics for name in ("precision", "recall", "f1")):
-            cards.extend([
-                (f"Precision · {threshold:.1f}", float(metrics[f"{prefix}_precision"]), "threshold-specific"),
-                (f"Recall · {threshold:.1f}", float(metrics[f"{prefix}_recall"]), "threshold-specific"),
-                (f"F1 · {threshold:.1f}", float(metrics[f"{prefix}_f1"]), "threshold-specific"),
-            ])
+            cards.extend(
+                [
+                    (
+                        f"Precision · {threshold:.1f}",
+                        float(metrics[f"{prefix}_precision"]),
+                        "threshold-specific",
+                    ),
+                    (
+                        f"Recall · {threshold:.1f}",
+                        float(metrics[f"{prefix}_recall"]),
+                        "threshold-specific",
+                    ),
+                    (
+                        f"F1 · {threshold:.1f}",
+                        float(metrics[f"{prefix}_f1"]),
+                        "threshold-specific",
+                    ),
+                ]
+            )
 
     width, card_w, card_h, gap = 1000, 300, 132, 18
     cols = 3
