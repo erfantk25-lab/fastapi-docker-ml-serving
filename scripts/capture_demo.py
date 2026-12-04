@@ -1,6 +1,7 @@
 """Capture screenshots and a short GIF from the live FastAPI browser demo.
 
-Start the API with a freshly trained model, install Playwright and Pillow in the project environment, then run:
+Start the API with a freshly trained model. Install Playwright and Pillow in the project
+environment, then run:
     uv pip install playwright pillow
     uv run python -m playwright install chromium
     uv run python scripts/capture_demo.py
