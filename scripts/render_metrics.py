@@ -1,10 +1,11 @@
-"""Render a compact SVG dashboard from the metrics of the latest model run.
+"""Render a banner-styled SVG dashboard from the latest model metrics.
 
 Usage: uv run python scripts/render_metrics.py
 Reads outputs/metrics.json and writes docs/model_metrics.svg.
 """
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -49,61 +50,151 @@ def main() -> None:
                 ]
             )
 
-    width, card_w, card_h, gap = 1000, 300, 132, 18
+    width, card_w, card_h, gap = 1200, 360, 146, 24
     cols = 3
     rows = (len(cards) + cols - 1) // cols
-    height = 100 + rows * (card_h + gap)
+    top, bottom = 96, 34
+    height = top + rows * card_h + max(0, rows - 1) * gap + bottom
     parts = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'width="{width}" height="{height}" '
-            f'viewBox="0 0 {width} {height}">'
+            f'viewBox="0 0 {width} {height}" role="img" '
+            'aria-labelledby="title desc">'
         ),
-        '<rect width="100%" height="100%" rx="24" fill="#071426"/>',
+        '<title id="title">Model evaluation · latest training run</title>',
         (
-            '<text x="36" y="48" fill="#42d9f5" '
-            'font-family="Arial,sans-serif" font-size="15" '
-            'font-weight="700" letter-spacing="2">'
-            'MODEL EVALUATION · LATEST TRAINING RUN</text>'
+            f'<desc id="desc">A light blue model metrics dashboard '
+            f'with {len(cards)} evaluation metrics from the latest training run.</desc>'
         ),
+        "<defs>",
+        (
+            '<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#FCFEFF"/>'
+            '<stop offset=".56" stop-color="#F6F8FC"/>'
+            '<stop offset="1" stop-color="#EDF5FA"/></linearGradient>'
+        ),
+        (
+            '<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#2493BF"/>'
+            '<stop offset=".58" stop-color="#347FAF"/>'
+            '<stop offset="1" stop-color="#587FB8"/></linearGradient>'
+        ),
+        (
+            '<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#2493BF"/>'
+            '<stop offset="1" stop-color="#587FB8"/></linearGradient>'
+        ),
+        (
+            '<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#FFFFFF"/>'
+            '<stop offset="1" stop-color="#EAF4F9"/></linearGradient>'
+        ),
+        (
+            '<pattern id="grid" width="24" height="24" '
+            'patternUnits="userSpaceOnUse">'
+            '<path d="M24 0H0V24" fill="none" stroke="#2493BF" '
+            'stroke-opacity=".045"/></pattern>'
+        ),
+        (
+            '<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">'
+            '<feDropShadow dx="0" dy="7" stdDeviation="9" '
+            'flood-color="#315D7A" flood-opacity=".10"/></filter>'
+        ),
+        "</defs>",
+        '<rect width="100%" height="100%" rx="26" fill="url(#paper)"/>',
+        '<rect width="100%" height="100%" rx="26" fill="url(#grid)"/>',
+        (
+            f'<rect x="24" y="24" width="{width - 48}" '
+            f'height="{height - 48}" rx="25" fill="none" '
+            'stroke="#DDE6F1" stroke-width="1.4"/>'
+        ),
+        f'<path d="M58 42V{height - 42}" stroke="#D8E5EF" stroke-width="1.5"/>',
+        '<rect x="44" y="52" width="28" height="28" rx="8" fill="url(#blue)"/>',
+        (
+            '<text x="58" y="71" text-anchor="middle" '
+            'font-family="Inter,Segoe UI,Arial,sans-serif" '
+            'font-size="12" font-weight="800" fill="#FFF">E</text>'
+        ),
+        (
+            f'<text x="58" y="{height - 60}" '
+            f'transform="rotate(-90 58 {height - 60})" '
+            'font-family="Inter,Segoe UI,Arial,sans-serif" '
+            'font-size="9" font-weight="700" letter-spacing="2.2" '
+            'fill="#6D879B">MODEL QUALITY</text>'
+        ),
+        (
+            '<text x="100" y="70" font-family="Inter,Segoe UI,Arial,sans-serif" '
+            'font-size="11.5" font-weight="750" letter-spacing="2.6" '
+            'fill="#176782">MODEL EVALUATION  /  LATEST TRAINING RUN</text>'
+        ),
+        (
+            '<path d="M100 84H164" stroke="url(#blue)" '
+            'stroke-width="4" stroke-linecap="round"/>'
+        ),
+        '<g filter="url(#shadow)">',
     ]
     for index, (label, value, note) in enumerate(cards):
         col, row = index % cols, index // cols
-        x, y = 36 + col * (card_w + gap), 72 + row * (card_h + gap)
-        bar_width = max(0, min(1, value)) * (card_w - 44)
-        parts.extend([
+        x, y = 36 + col * (card_w + gap), top + row * (card_h + gap)
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" '
+            'rx="18" fill="url(#panel)" stroke="#D5E6EF"/>'
+        )
+    parts.append("</g>")
+
+    for index, (label, value, note) in enumerate(cards):
+        col, row = index % cols, index // cols
+        x, y = 36 + col * (card_w + gap), top + row * (card_h + gap)
+        bar_width = max(0.0, min(1.0, value)) * (card_w - 48)
+        safe_label = html.escape(label)
+        safe_note = html.escape(note)
+        parts.extend(
+            [
+                (
+                    f'<text x="{x + 24}" y="{y + 33}" '
+                    'font-family="Inter,Segoe UI,Arial,sans-serif" '
+                    'font-size="13" font-weight="750" letter-spacing="1.1" '
+                    'fill="#176782">'
+                    f'{safe_label}</text>'
+                ),
+                (
+                    f'<text x="{x + 24}" y="{y + 78}" '
+                    'font-family="Inter,Segoe UI,Arial,sans-serif" '
+                    'font-size="32" font-weight="760" letter-spacing="-1.1" '
+                    'fill="#172A42">'
+                    f'{value:.3f}</text>'
+                ),
+                (
+                    f'<rect x="{x + 24}" y="{y + 96}" '
+                    f'width="{card_w - 48}" height="8" rx="4" '
+                    'fill="#DCE8F0"/>'
+                ),
+                (
+                    f'<rect x="{x + 24}" y="{y + 96}" '
+                    f'width="{bar_width:.1f}" height="8" rx="4" '
+                    'fill="url(#bar)"/>'
+                ),
+                (
+                    f'<text x="{x + 24}" y="{y + 129}" '
+                    'font-family="Inter,Segoe UI,Arial,sans-serif" '
+                    'font-size="11" fill="#6D879B">'
+                    f'{safe_note}</text>'
+                ),
+            ]
+        )
+
+    parts.extend(
+        [
             (
-                f'<rect x="{x}" y="{y}" width="{card_w}" '
-                f'height="{card_h}" rx="16" '
-                'fill="#102b49" stroke="#29445e"/>'
+                f'<text x="{width - 42}" y="{height - 20}" text-anchor="end" '
+                'font-family="Inter,Segoe UI,Arial,sans-serif" '
+                'font-size="9.5" font-weight="700" letter-spacing="1.5" '
+                'fill="#6D879B">REPRODUCIBLE · TRACEABLE · DATA-DRIVEN</text>'
             ),
-            (
-                f'<text x="{x + 20}" y="{y + 30}" fill="#b9ccdc" '
-                'font-family="Arial,sans-serif" font-size="14">'
-                f'{label}</text>'
-            ),
-            (
-                f'<text x="{x + 20}" y="{y + 72}" fill="#f2f7fc" '
-                'font-family="Arial,sans-serif" font-size="30" '
-                f'font-weight="700">{value:.3f}</text>'
-            ),
-            (
-                f'<rect x="{x + 20}" y="{y + 88}" '
-                f'width="{card_w - 40}" height="7" rx="4" '
-                'fill="#1b344e"/>'
-            ),
-            (
-                f'<rect x="{x + 20}" y="{y + 88}" '
-                f'width="{bar_width:.1f}" height="7" rx="4" '
-                'fill="#42d9f5"/>'
-            ),
-            (
-                f'<text x="{x + 20}" y="{y + 119}" fill="#91a9bf" '
-                'font-family="Arial,sans-serif" font-size="10">'
-                f'{note}</text>'
-            ),
-        ])
-    parts.append('</svg>')
+            "</svg>",
+        ]
+    )
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text("\n".join(parts), encoding="utf-8")
     print(f"Wrote {OUTPUT} from {METRICS}")
