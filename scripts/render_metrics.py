@@ -134,7 +134,7 @@ def main() -> None:
         ),
         '<g filter="url(#shadow)">',
     ]
-    for index, (label, value, note) in enumerate(cards):
+    for index in range(len(cards)):
         col, row = index % cols, index // cols
         x, y = 36 + col * (card_w + gap), top + row * (card_h + gap)
         parts.append(
