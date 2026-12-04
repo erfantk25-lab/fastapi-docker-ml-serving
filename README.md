@@ -1,8 +1,4 @@
-<div align="center">
-
-<img src="assets/erfan-customer-churn-mlops-banner.svg" alt="Customer Churn MLOps — Erfan Tahmasebi" width="100%" />
-
-</div>
+![Customer Churn MLOps — Erfan Tahmasebi](https://raw.githubusercontent.com/erfantk25-lab/fastapi-docker-ml-serving/main/assets/erfan-customer-churn-mlops-banner.svg)
 
 # Customer Churn MLOps — FastAPI, Docker & Kubernetes
 
