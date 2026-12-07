@@ -17,6 +17,14 @@
 
 An educational MLOps project for predicting [customer churn for Saldes Mobil AB](https://github.com/saldes-education/saldes-mobil-churn). It brings together data validation, model training and evaluation, artifact lineage, a FastAPI inference service, Docker packaging, automated CI/CD, and an individually documented Kubernetes deployment mini-project. The repository includes reproducible local commands and automated checks, so the pipeline can be explored without deploying to a cluster.
 
+## My contribution at a glance
+
+> **Individual extension — Kubernetes & CD.** I extended the team's FastAPI service by deploying it to local `kind` and the course cluster. I added readiness and liveness probes, built images for AMD64 and ARM64, and verified the rollout and rollback.
+>
+> **Original team project — customer churn pipeline.** We built the ML pipeline together. Two of my merged contributions were [Docker packaging and smoke tests (PR #36)](https://github.com/LeoLindqvist123/ci-cd-pipeline/pull/36) and [statistical data drift checks (PR #39)](https://github.com/LeoLindqvist123/ci-cd-pipeline/pull/39).
+
+[Explore my Kubernetes extension](#-kubernetes-deployment--cd--individual-mini-project) · [Watch the API demo](#product-preview) · [See team credits](#-collaborators--attribution)
+
 ## 🧰 Technology Stack
 
 <div align="center">
