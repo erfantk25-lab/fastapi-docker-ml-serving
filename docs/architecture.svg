@@ -2,22 +2,22 @@
 <title id="title">Customer Churn MLOps — architecture</title>
 <desc id="desc">A companion architecture graphic using the same light editorial design, navy typography, cyan-blue gradients, subtle microgrid, framed cards and narrow brand rail as the project banner. Four stages describe data validation, model training and evaluation, FastAPI packaging, and controlled deployment, with optional MLflow tracking and customer scoring outputs.</desc>
 <defs>
-  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFEFF"/><stop offset=".56" stop-color="#F6F8FC"/><stop offset="1" stop-color="#EDF5FA"/></linearGradient>
-  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2493BF"/><stop offset=".58" stop-color="#347FAF"/><stop offset="1" stop-color="#587FB8"/></linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFEFF"/><stop offset=".56" stop-color="#F6F8FC"/><stop offset="1" stop-color="#EDF2F8"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#395A86"/><stop offset=".58" stop-color="#49658F"/><stop offset="1" stop-color="#526F9B"/></linearGradient>
   <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF4F9"/></linearGradient>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2493BF" stroke-opacity=".045"/></pattern>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#395A86" stroke-opacity=".045"/></pattern>
   <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#315D7A" flood-opacity=".10"/></filter>
   <style>
     text{font-family:Inter,Segoe UI,Arial,sans-serif}
-    .eyebrow{font-size:11.5px;font-weight:750;letter-spacing:2.5px;fill:#176782}
+    .eyebrow{font-size:11.5px;font-weight:750;letter-spacing:2.5px;fill:#395A86}
     .headline{font-size:45px;font-weight:760;letter-spacing:-1.8px;fill:#172A42}
     .subhead{font-size:15px;fill:#49677D}
-    .stage{font-size:11px;font-weight:800;letter-spacing:1.35px;fill:#176782}
+    .stage{font-size:11px;font-weight:800;letter-spacing:1.35px;fill:#395A86}
     .cardTitle{font-size:18px;font-weight:760;fill:#172A42}
     .detail{font-size:12px;fill:#587184}
     .micro{font-size:10px;font-weight:750;letter-spacing:1.25px;fill:#315D7A}
     .smallLabel{font-size:10px;font-weight:800;letter-spacing:1.6px;fill:#6D879B}
-    .panel{fill:url(#panel);stroke:#D5E6EF;stroke-width:1.25}
+    .panel{fill:url(#panel);stroke:#D5E1F0;stroke-width:1.25}
     .arrow{fill:none;stroke:url(#blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
   </style>
 </defs>
@@ -53,10 +53,10 @@
 </g>
 
 <!-- 01 DATA: grid/document motif -->
-<g transform="translate(262 294)" stroke="#2493BF" stroke-width="2" fill="none" stroke-linecap="round">
-  <rect x="-28" y="-23" width="56" height="46" rx="7" fill="#E4F4FA"/>
+<g transform="translate(262 294)" stroke="#395A86" stroke-width="2" fill="none" stroke-linecap="round">
+  <rect x="-28" y="-23" width="56" height="46" rx="7" fill="#E7EFF7"/>
   <path d="M-17 -11H17M-17 0H17M-17 11H7"/>
-  <circle cx="17" cy="11" r="2" fill="#347FAF" stroke="none"/>
+  <circle cx="17" cy="11" r="2" fill="#49658F" stroke="none"/>
 </g>
 <g text-anchor="middle">
   <text x="262" y="349" class="stage">01 · DATA</text>
@@ -68,13 +68,13 @@
 </g>
 
 <!-- 02 MODEL: connected metric nodes -->
-<g transform="translate(588 294)" stroke="#347FAF" stroke-width="2" fill="none" stroke-linecap="round">
+<g transform="translate(588 294)" stroke="#49658F" stroke-width="2" fill="none" stroke-linecap="round">
   <path d="M-28 15L-9 -5L7 7L28 -20"/>
   <path d="M17 -20H28V-9"/>
-  <circle cx="-28" cy="15" r="4.5" fill="#E4F4FA"/>
-  <circle cx="-9" cy="-5" r="4.5" fill="#E4F4FA"/>
-  <circle cx="7" cy="7" r="4.5" fill="#E4F4FA"/>
-  <circle cx="28" cy="-20" r="4.5" fill="#E4F4FA"/>
+  <circle cx="-28" cy="15" r="4.5" fill="#E7EFF7"/>
+  <circle cx="-9" cy="-5" r="4.5" fill="#E7EFF7"/>
+  <circle cx="7" cy="7" r="4.5" fill="#E7EFF7"/>
+  <circle cx="28" cy="-20" r="4.5" fill="#E7EFF7"/>
 </g>
 <g text-anchor="middle">
   <text x="588" y="349" class="stage">02 · MODEL</text>
@@ -86,9 +86,9 @@
 </g>
 
 <!-- 03 API: endpoint brackets -->
-<g transform="translate(914 294)" stroke="#347FAF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(914 294)" stroke="#49658F" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M-22 -23H-31V23H-22M22 -23H31V23H22"/>
-  <circle cx="0" cy="0" r="23" stroke="#C7DFEA" fill="#E4F4FA"/>
+  <circle cx="0" cy="0" r="23" stroke="#C7DFEA" fill="#E7EFF7"/>
   <path d="M-10 0H10M0 -10V10"/>
 </g>
 <g text-anchor="middle">
@@ -101,10 +101,10 @@
 </g>
 
 <!-- 04 SHIP: container/check motif -->
-<g transform="translate(1240 294)" stroke="#587FB8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M-29 -12L0 -27L29 -12V16L0 31L-29 16Z" fill="#E4F4FA"/>
+<g transform="translate(1240 294)" stroke="#526F9B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-29 -12L0 -27L29 -12V16L0 31L-29 16Z" fill="#E7EFF7"/>
   <path d="M-29 -12L0 4L29 -12M0 4V31"/>
-  <path d="M-10 -1L-3 6L12 -11" stroke="#2493BF" stroke-width="2.8"/>
+  <path d="M-10 -1L-3 6L12 -11" stroke="#395A86" stroke-width="2.8"/>
 </g>
 <g text-anchor="middle">
   <text x="1240" y="349" class="stage">04 · SHIP</text>
@@ -119,7 +119,7 @@
 <rect x="112" y="536" width="1278" height="70" rx="15" fill="#F5FAFC" stroke="#D7E7EF" stroke-width="1.2"/>
 <text x="138" y="563" class="smallLabel">APPROVED MODEL ARTIFACT</text>
 <text x="138" y="586" font-size="13" font-weight="700" fill="#315D7A">model.joblib  ·  metrics.json  ·  commit + data lineage  ·  SHA-256 checksum</text>
-<path d="M1080 571H1358" stroke="#D5E6EF" stroke-width="1"/>
+<path d="M1080 571H1358" stroke="#D5E1F0" stroke-width="1"/>
 <text x="1360" y="576" text-anchor="end" class="micro">VERSIONED AFTER QUALITY GATES</text>
 
 <!-- Supporting flows -->

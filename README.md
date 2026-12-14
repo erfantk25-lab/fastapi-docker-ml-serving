@@ -1,4 +1,4 @@
-![Customer Churn MLOps — Erfan Tahmasebi](https://raw.githubusercontent.com/erfantk25-lab/fastapi-docker-ml-serving/main/assets/erfan-customer-churn-mlops-banner.svg)
+![Customer Churn MLOps — Erfan Tahmasebi](https://raw.githubusercontent.com/erfantk25-lab/fastapi-docker-ml-serving/main/assets/erfan-customer-churn-mlops-banner.svg?v=395a86)
 
 <h1 align="center">Customer Churn MLOps — FastAPI, Docker &amp; Kubernetes</h1>
 
@@ -8,11 +8,15 @@
 
 <p align="center">
   <a href="https://github.com/erfantk25-lab/fastapi-docker-ml-serving/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/erfantk25-lab/fastapi-docker-ml-serving/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="GitHub Actions CI status" /></a>
-  <img src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white" alt="Python 3.11 to 3.13" />
-  <img src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Orchestration-Kubernetes-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes" />
-  <img src="https://img.shields.io/badge/Tracking-MLflow-0194E2?logo=mlflow&logoColor=white" alt="MLflow" />
+  <img src="https://img.shields.io/badge/Python-3.11%E2%80%933.13-395A86?logo=python&logoColor=white" alt="Python 3.11 to 3.13" />
+  <img src="https://img.shields.io/badge/API-FastAPI-395A86?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Containers-Docker-395A86?logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Orchestration-Kubernetes-395A86?logo=kubernetes&logoColor=white" alt="Kubernetes" />
+  <img src="https://img.shields.io/badge/Tracking-MLflow-395A86?logo=mlflow&logoColor=white" alt="MLflow" />
+</p>
+
+<p align="center">
+  <strong><a href="#product-preview">Watch the recorded prediction</a></strong> · <a href="#my-contribution-at-a-glance">My contribution</a> · <a href="#-quick-start">Run locally</a>
 </p>
 
 An educational MLOps project for predicting [customer churn for Saldes Mobil AB](https://github.com/saldes-education/saldes-mobil-churn). It brings together data validation, model training and evaluation, artifact lineage, a FastAPI inference service, Docker packaging, automated CI/CD, and an individually documented Kubernetes deployment mini-project. The repository includes reproducible local commands and automated checks, so the pipeline can be explored without deploying to a cluster.
@@ -49,7 +53,7 @@ An educational MLOps project for predicting [customer churn for Saldes Mobil AB]
 ## 🏗️ Architecture
 
 <div align="center">
-<img src="docs/architecture.svg" width="100%" alt="Customer Churn MLOps architecture: data validation, model training and quality gates, artifact versioning, Docker packaging, GHCR publishing and Kubernetes deployment" />
+<img src="docs/architecture.svg?v=395a86" width="100%" alt="Customer Churn MLOps architecture: data validation, model training and quality gates, artifact versioning, Docker packaging, GHCR publishing and Kubernetes deployment" />
 </div>
 
 **Pipeline flow:** data validation → model training and quality gates → versioned artifacts → Docker packaging → GHCR publishing → Kubernetes deployment. FastAPI verifies the model checksum before loading the model for inference.
@@ -58,23 +62,17 @@ An educational MLOps project for predicting [customer churn for Saldes Mobil AB]
 
 These captures show the browser interface before and after a real API prediction. The GIF connects the two states; the demo runs locally with the trained model.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Live demo — input</strong><br />
-      <img src="docs/demo_input.png" width="100%" alt="Real browser screenshot of the customer churn demo before prediction" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Live demo — prediction</strong><br />
-      <img src="docs/demo_prediction.png" width="100%" alt="Real browser screenshot showing the prediction returned by the running FastAPI model" />
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <strong>Prediction flow</strong><br />
-  <img src="docs/demo_prediction.gif" width="82%" alt="Short GIF transitioning from customer input to the real prediction result" />
+  <img src="docs/demo_prediction.gif" width="780" alt="Recording of the local FastAPI demo transitioning from fictional customer inputs to the model's prediction" />
 </p>
+
+<details>
+<summary><strong>See the input and prediction screenshots</strong></summary>
+
+- [Input before prediction](docs/demo_input.png)
+- [Result returned by the trained model](docs/demo_prediction.png)
+
+</details>
 
 ## 🚀 Quick Start
 
@@ -190,7 +188,7 @@ CI expects the reference dataset to pass, a known-invalid delivery to fail schem
 
 <div align="center">
 
-<img src="docs/model_performance.svg" width="100%" alt="Visual summary of seed-42 ROC AUC, 30-seed mean and range, and CI quality gate" />
+<img src="docs/model_performance.svg?v=395a86" width="100%" alt="Visual summary of seed-42 ROC AUC, 30-seed mean and range, and CI quality gate" />
 
 </div>
 
